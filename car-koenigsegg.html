@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koenigsegg Jesko — Jared's Motorsports</title>
+  <link rel="stylesheet" href="cardetail.css">
+</head>
+<body>
+<div id="transitionOverlay"></div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<nav class="back-nav" id="mainNav">
+  <a href="hyper.html" class="back-btn">← Hypercars</a>
+  <a href="index.html" class="nav-logo-sm">JARED'S MOTORSPORTS</a>
+  <button onclick="JM.cotizar('Koenigsegg Jesko','$3,000,000 USD')" class="nav-cta">Cotizar</button>
+</nav>
+<section class="car-hero">
+  <img class="car-hero-bg" src="Koenigsegg%20Jesko%20Absolut.jpg" alt="Koenigsegg Jesko" style="position:absolute;z-index:-1;">
+  <div class="car-hero-content">
+    <div class="car-hero-left"><div class="eyebrow">Koenigsegg · Hypercar</div><div class="car-name">JESKO</div></div>
+    <div class="car-hero-right"><div class="car-price-label">Precio Base</div><div class="car-price-val">$3,000,000</div><div class="car-price-note">USD</div></div>
+  </div>
+</section>
+<div class="spec-ribbon">
+  <div class="spec-pill"><div class="spec-val">1,600<span class="spec-unit"> HP</span></div><div class="spec-lbl">Potencia</div></div>
+  <div class="spec-pill"><div class="spec-val">2.5<span class="spec-unit"> seg</span></div><div class="spec-lbl">0 — 100 km/h</div></div>
+  <div class="spec-pill"><div class="spec-val">480<span class="spec-unit"> km/h</span></div><div class="spec-lbl">Velocidad Máxima</div></div>
+  <div class="spec-pill"><div class="spec-val">5.0<span class="spec-unit"> L</span></div><div class="spec-lbl">Motor V8</div></div>
+</div>
+<section class="car-viewer-section">
+  <p class="eyebrow">Vista Interactiva</p>
+  <h2>EXPLORAR</h2>
+  <div class="viewer-wrap">
+    <img id="viewerMain" class="viewer-main-img" src="Koenigsegg%20Jesko%20Absolut.jpg" alt="Koenigsegg">
+    <div class="viewer-angle-btns"><button class="angle-btn active" data-angle="front">Frontal</button><button class="angle-btn" data-angle="side">Lateral</button><button class="angle-btn" data-angle="rear">Trasera</button></div>
+    <div class="viewer-thumbs">
+      <img class="viewer-thumb active" data-angle="front" src="Koenigsegg%20Jesko%20Absolut.jpg" data-full="Koenigsegg%20Jesko%20Absolut.jpg" alt="Frontal">
+      <img class="viewer-thumb" data-angle="side" src="Koenigsegg%20Jesko%20Absolut.jpg" data-full="Koenigsegg%20Jesko%20Absolut.jpg" alt="Lateral">
+      <img class="viewer-thumb" data-angle="rear" src="Koenigsegg%20Jesko%20Absolut.jpg" data-full="Koenigsegg%20Jesko%20Absolut.jpg" alt="Trasera">
+    </div>
+    <div class="color-selector"><h4>Colores Disponibles</h4><div class="color-dots"><div class="color-dot active" style="background:#0b0b0b;" data-name="Carbon" onclick="selectColor(this)"></div><div class="color-dot" style="background:#bdc3c7;" data-name="Silver" onclick="selectColor(this)"></div><div class="color-dot" style="background:#c0392b;" data-name="Red" onclick="selectColor(this)"></div></div><p id="selectedColor">Carbon</p></div>
+  </div>
+</section>
+<section class="tech-section"><div class="tech-left"><p class="eyebrow">Ficha Técnica</p><h2>INGENIERÍA<br><span style="color:var(--gold);">SUPERIOR</span></h2><p>Chasis ultraligero con enfoque en pista, aerodinámica activa y transmisión DSG de alta respuesta.</p></div>
+  <div class="tech-right reveal"><table class="spec-table"><tr><td>Motor</td><td>V8, 5.0L</td></tr><tr><td>Potencia</td><td>1,600 HP</td></tr><tr><td>Torque</td><td>1,100 Nm</td></tr><tr><td>Transmisión</td><td>7 vel. secuencial</td></tr><tr><td>0 — 100 km/h</td><td>2.5 segundos</td></tr><tr><td>Velocidad máx.</td><td>480 km/h</td></tr><tr><td>Precio</td><td>$3,000,000 USD</td></tr></table></div></section>
+<div class="cotizacion-modal" id="cotizacionModal"><div class="modal-box"><button class="modal-close" onclick="JM.closeModal()">✕</button><h2>COTIZAR</h2><div class="modal-car" id="modal-car-name">Koenigsegg Jesko</div><p style="font-size:13px;color:#B8AFA0;margin-bottom:24px;">Precio: <span id="modal-car-price" style="color:#C9A84C;">$3,000,000 USD</span></p><div class="modal-btns"><button class="modal-btn-wa" onclick="JM.whatsapp('Koenigsegg Jesko','$3,000,000 USD')">Cotizar por WhatsApp</button><div class="modal-divider">— o —</div><button class="modal-btn-ig" onclick="JM.instagram()">Ver en Instagram</button></div></div></div>
+<script src="main.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{window.initViewer()});function selectColor(el){document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));el.classList.add('active');document.getElementById('selectedColor').textContent=el.dataset.name;}</script>
+</body>
+</html>

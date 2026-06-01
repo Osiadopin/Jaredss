@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bugatti Chiron — Jared's Motorsports</title>
+  <link rel="stylesheet" href="cardetail.css">
+  <style>
+    #transitionOverlay{position:fixed;inset:0;background:#050505;z-index:99998;transition:opacity 0.4s; opacity:0; pointer-events:none;}
+    .cotizacion-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s;}
+    .cotizacion-modal.open{opacity:1;pointer-events:all;}
+    .modal-box{background:#111;border:1px solid rgba(201,168,76,0.2);padding:60px;max-width:520px;width:90%;position:relative;}
+    .modal-box h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:3px;color:#F5F0E8;margin-bottom:6px;}
+    .modal-box .modal-car{font-family:'Cormorant Garamond',serif;font-size:22px;color:#C9A84C;font-style:italic;margin-bottom:30px;}
+    .modal-close{position:absolute;top:20px;right:24px;background:none;border:none;color:#B8AFA0;font-size:20px;cursor:pointer;transition:color 0.3s;}
+    .modal-close:hover{color:#C9A84C;}
+    .modal-btns{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+    .modal-btn-wa{display:flex;align-items:center;gap:14px;padding:18px 24px;background:#128C7E;color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:background 0.3s;cursor:pointer;border:none;width:100%;}
+    .modal-btn-wa:hover{background:#075E54;}
+    .modal-btn-ig{display:flex;align-items:center;gap:14px;padding:18px 24px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:opacity 0.3s;cursor:pointer;border:none;width:100%;}
+    .modal-btn-ig:hover{opacity:0.85;}
+    .modal-divider{font-size:11px;letter-spacing:3px;text-align:center;color:#4A4A4A;text-transform:uppercase;}
+    /* Color selector */
+    .color-selector{margin-top:40px;}
+    .color-selector h4{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+    .color-dots{display:flex;gap:10px;flex-wrap:wrap;}
+    .color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.3s;position:relative;}
+    .color-dot.active{border-color:var(--gold);transform:scale(1.15);}
+    .color-dot::after{content:attr(data-name);position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:1px;color:var(--white-dim);white-space:nowrap;opacity:0;transition:opacity 0.3s;}
+    .color-dot:hover::after,.color-dot.active::after{opacity:1;}
+    /* Feature highlights */
+    .features-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--carbon);padding:0;}
+    .feat-item{padding:30px;text-align:center;background:var(--black-soft);transition:background 0.3s;}
+    .feat-item:hover{background:var(--carbon);}
+    .feat-num{font-family:var(--font-display);font-size:42px;color:var(--gold);line-height:1;}
+    .feat-unit{font-size:13px;color:var(--gold-dark);}
+    .feat-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);margin-top:6px;}
+    /* Video strip */
+    .video-strip{position:relative;height:50vh;overflow:hidden;}
+    .video-strip video{width:100%;height:100%;object-fit:cover;opacity:0.55;}
+    .video-strip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,5,0.7),rgba(139,0,0,0.15));z-index:1;}
+    .video-strip-text{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
+    .video-strip-text h2{font-family:var(--font-display);font-size:clamp(40px,8vw,90px);color:var(--white);letter-spacing:4px;}
+    .video-strip-text p{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:16px;letter-spacing:3px;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:900px){.features-bar{grid-template-columns:repeat(2,1fr);}}
+  </style>
+</head>
+<body>
+<div id="transitionOverlay"></div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- Nav -->
+<nav class="back-nav" id="mainNav">
+  <a href="hyper.html" class="back-btn">← Hypercars</a>
+  <a href="index.html" class="nav-logo-sm">JARED'S MOTORSPORTS</a>
+  <button onclick="JM.cotizar('Bugatti Chiron','$3,400,000 USD')" class="nav-cta" style="font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#050505;background:#C9A84C;padding:12px 28px;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);">Cotizar</button>
+</nav>
+
+<!-- Hero with video -->
+<section class="car-hero">
+  <video autoplay muted loop playsinline>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+  <img class="car-hero-bg" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80" alt="Bugatti Chiron" style="position:absolute;z-index:-1;">
+  <div class="car-hero-content">
+    <div class="car-hero-left">
+      <div class="eyebrow">Bugatti · Hypercar · 2024</div>
+      <div class="car-name">CHIRON</div>
+    </div>
+    <div class="car-hero-right">
+      <div class="car-price-label">Precio Base</div>
+      <div class="car-price-val">$3,400,000</div>
+      <div class="car-price-note">USD · Impuestos no incluidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- Key specs ribbon -->
+<div class="spec-ribbon">
+  <div class="spec-pill"><div class="spec-val">1,500<span class="spec-unit"> HP</span></div><div class="spec-lbl">Potencia</div></div>
+  <div class="spec-pill"><div class="spec-val">2.4<span class="spec-unit"> seg</span></div><div class="spec-lbl">0 — 100 km/h</div></div>
+  <div class="spec-pill"><div class="spec-val">420<span class="spec-unit"> km/h</span></div><div class="spec-lbl">Velocidad Máxima</div></div>
+  <div class="spec-pill"><div class="spec-val">8.0<span class="spec-unit"> L</span></div><div class="spec-lbl">Motor W16</div></div>
+</div>
+
+<!-- Interactive Viewer -->
+<section class="car-viewer-section">
+  <p class="eyebrow">Vista Interactiva</p>
+  <h2>EXPLORAR</h2>
+  <div class="viewer-wrap">
+    <img id="viewerMain" class="viewer-main-img"
+      src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1000&q=85"
+      alt="Bugatti Chiron">
+
+    <div class="viewer-angle-btns">
+      <button class="angle-btn active" data-angle="front">Frontal</button>
+      <button class="angle-btn" data-angle="side">Lateral</button>
+      <button class="angle-btn" data-angle="rear">Trasera</button>
+      <button class="angle-btn" data-angle="interior">Interior</button>
+      <button class="angle-btn" data-angle="engine">Motor</button>
+    </div>
+
+    <div class="viewer-thumbs">
+      <img class="viewer-thumb active" data-angle="front"
+        src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=200&q=70"
+        data-full="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1000&q=85"
+        alt="Frontal">
+      <img class="viewer-thumb" data-angle="side"
+        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=200&q=70"
+        data-full="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&q=85"
+        alt="Lateral">
+      <img class="viewer-thumb" data-angle="rear"
+        src="https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=200&q=70"
+        data-full="https://images.unsplash.com/photo-1580414057403-c5f451f30e1c?w=1000&q=85"
+        alt="Trasera">
+      <img class="viewer-thumb" data-angle="interior"
+        src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=200&q=70"
+        data-full="https://images.unsplash.com/photo-1563720223185-11003d516935?w=1000&q=85"
+        alt="Interior">
+      <img class="viewer-thumb" data-angle="engine"
+        src="https://images.unsplash.com/photo-1490902931801-d6f80ca94fe4?w=200&q=70"
+        data-full="https://images.unsplash.com/photo-1490902931801-d6f80ca94fe4?w=1000&q=85"
+        alt="Motor">
+    </div>
+
+    <!-- Color Selector -->
+    <div class="color-selector">
+      <h4>Colores Disponibles</h4>
+      <div class="color-dots">
+        <div class="color-dot active" style="background:#1a1a2e;" data-name="Noir Absolu" onclick="selectColor(this)"></div>
+        <div class="color-dot" style="background:#c0392b;" data-name="Rouge Sport" onclick="selectColor(this)"></div>
+        <div class="color-dot" style="background:#2c3e50;" data-name="Bleu Nuit" onclick="selectColor(this)"></div>
+        <div class="color-dot" style="background:#d4af37;" data-name="Or Impérial" onclick="selectColor(this)"></div>
+        <div class="color-dot" style="background:#ecf0f1;" data-name="Blanc Pur" onclick="selectColor(this)"></div>
+        <div class="color-dot" style="background:#6c757d;" data-name="Gris Titane" onclick="selectColor(this)"></div>
+      </div>
+      <p id="selectedColor" style="font-size:12px;letter-spacing:3px;color:var(--gold);margin-top:28px;text-transform:uppercase;">Noir Absolu</p>
+    </div>
+  </div>
+</section>
+
+<!-- Feature bar -->
+<div class="features-bar">
+  <div class="feat-item reveal"><div class="feat-num">16<span class="feat-unit"></span></div><div class="feat-lbl">Cilindros W16</div></div>
+  <div class="feat-item reveal reveal-delay-1"><div class="feat-num">1,180<span class="feat-unit"> Nm</span></div><div class="feat-lbl">Torque Máximo</div></div>
+  <div class="feat-item reveal reveal-delay-2"><div class="feat-num">1,995<span class="feat-unit"> kg</span></div><div class="feat-lbl">Peso Total</div></div>
+  <div class="feat-item reveal reveal-delay-3"><div class="feat-num">500<span class="feat-unit">+</span></div><div class="feat-lbl">Unidades Hechas</div></div>
+</div>
+
+<!-- Video strip -->
+<div class="video-strip">
+  <video autoplay muted loop playsinline>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+  <div class="video-strip-text">
+    <h2>EL ARTE DE LA<br>VELOCIDAD</h2>
+    <p>Bugatti · Desde 1909</p>
+  </div>
+</div>
+
+<!-- Technical Specs -->
+<section class="tech-section">
+  <div class="tech-left">
+    <p class="eyebrow reveal">Ficha Técnica Completa</p>
+    <h2 class="reveal">INGENIERÍA<br><span style="color:var(--gold);">SUPREMA</span></h2>
+    <p class="reveal reveal-delay-1">El Chiron no es solo un automóvil, es la manifestación física de lo que ocurre cuando la ingeniería no tiene límites presupuestarios. Cada componente fue diseñado y manufacturado con la obsesión por la perfección que define a Bugatti.</p>
+    <p class="reveal reveal-delay-2">Con su motor W16 de 8.0 litros con cuatro turbocompresores, el Chiron ofrece una respuesta de aceleración que desafía los sentidos humanos.</p>
+  </div>
+  <div class="tech-right reveal">
+    <table class="spec-table">
+      <tr><td>Motor</td><td>W16, 8.0L Quad-Turbo</td></tr>
+      <tr><td>Potencia</td><td>1,500 HP (1,103 kW)</td></tr>
+      <tr><td>Torque</td><td>1,600 Nm @ 2,000–6,000 rpm</td></tr>
+      <tr><td>Transmisión</td><td>7 vel. DSG, tracción integral</td></tr>
+      <tr><td>0 — 100 km/h</td><td>2.4 segundos</td></tr>
+      <tr><td>0 — 200 km/h</td><td>6.1 segundos</td></tr>
+      <tr><td>0 — 300 km/h</td><td>13.6 segundos</td></tr>
+      <tr><td>Velocidad máx.</td><td>420 km/h (limitada)</td></tr>
+      <tr><td>Peso</td><td>1,995 kg</td></tr>
+      <tr><td>Carrocería</td><td>Monocasco de fibra de carbono</td></tr>
+      <tr><td>Llantas del.</td><td>285/30 ZR20</td></tr>
+      <tr><td>Llantas tras.</td><td>355/25 ZR21</td></tr>
+      <tr><td>Frenos del.</td><td>420mm carbono-cerámica</td></tr>
+      <tr><td>Producción</td><td>500 unidades</td></tr>
+      <tr><td>País de origen</td><td>Molsheim, Alsacia, Francia</td></tr>
+      <tr><td>Garantía</td><td>3 años / sin límite de km</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="reveal">¿LISTO PARA<br>EL ABSOLUTO?</h2>
+  <p class="reveal reveal-delay-1">Contáctanos hoy y da el primer paso hacia tu Bugatti Chiron</p>
+  <div class="cta-btns reveal reveal-delay-2">
+    <button onclick="JM.cotizar('Bugatti Chiron','$3,400,000 USD')" class="btn-gold">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Cotizar por WhatsApp
+    </button>
+    <a href="hypercar.html" class="btn-outline">← Ver más Hypercars</a>
+  </div>
+</section>
+
+<!-- Related Cars -->
+<section class="related-section">
+  <p class="eyebrow reveal">También te podría interesar</p>
+  <h2 class="reveal">OTROS<br><span style="color:var(--gold);">HYPERCARS</span></h2>
+  <div class="related-grid">
+    <a href="car-pagani-huayra.html" class="related-card reveal">
+      <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80" alt="Pagani Huayra">
+      <div class="related-card-info">
+        <div class="related-card-name">PAGANI HUAYRA R</div>
+        <div class="related-card-price">$3,100,000 USD</div>
+      </div>
+    </a>
+    <a href="car-koenigsegg.html" class="related-card reveal reveal-delay-1">
+      <img src="Koenigsegg%20Jesko%20Absolut.jpg" alt="Koenigsegg">
+      <div class="related-card-info">
+        <div class="related-card-name">KOENIGSEGG JESKO</div>
+        <div class="related-card-price">$3,000,000 USD</div>
+      </div>
+    </a>
+    <a href="car-rimac.html" class="related-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" alt="Rimac Nevera">
+      <div class="related-card-info">
+        <div class="related-card-name">RIMAC NEVERA</div>
+        <div class="related-card-price">$2,400,000 USD</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="mini-footer">
+  <a href="index.html">JARED'S MOTORSPORTS</a>
+  <p>© 2024 Todos los derechos reservados</p>
+</footer>
+
+<!-- Modal -->
+<div class="cotizacion-modal" id="cotizacionModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="JM.closeModal()">✕</button>
+    <h2>COTIZAR</h2>
+    <div class="modal-car" id="modal-car-name">Bugatti Chiron</div>
+    <p style="font-size:13px;color:#B8AFA0;margin-bottom:24px;letter-spacing:1px;">Precio: <span id="modal-car-price" style="color:#C9A84C;">$3,400,000 USD</span></p>
+    <div class="modal-btns">
+      <button class="modal-btn-wa" onclick="JM.whatsapp('Bugatti Chiron','$3,400,000 USD')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Cotizar por WhatsApp
+      </button>
+      <div class="modal-divider">— o —</div>
+      <button class="modal-btn-ig" onclick="JM.instagram()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Ver en Instagram
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { window.initViewer(); });
+  function selectColor(el) {
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selectedColor').textContent = el.dataset.name;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jared's Motorsports — Luxury Automotive Experience</title>
+  <meta name="description" content="Jared's Motorsports — Los vehículos más exclusivos del mundo, a tu alcance.">
+  <link rel="stylesheet" href="autos.css">
+  <style>
+    /* Cotización Modal */
+    .cotizacion-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .cotizacion-modal.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: #111; border: 1px solid rgba(201,168,76,0.2);
+      padding: 60px; max-width: 520px; width: 90%;
+      position: relative;
+    }
+    .modal-box h2 { font-family: 'Bebas Neue',sans-serif; font-size: 48px; letter-spacing: 3px; color: #F5F0E8; margin-bottom: 6px; }
+    .modal-box .modal-car { font-family: 'Cormorant Garamond',serif; font-size: 22px; color: #C9A84C; font-style: italic; margin-bottom: 30px; }
+    .modal-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; color: #B8AFA0; font-size: 20px;
+      cursor: pointer; font-family: sans-serif; transition: color 0.3s;
+    }
+    .modal-close:hover { color: #C9A84C; }
+    .modal-btns { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .modal-btn-wa {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 24px; background: #128C7E;
+      color: #fff; text-decoration: none; font-family: 'Rajdhani',sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; transition: background 0.3s; cursor: pointer;
+      border: none; width: 100%;
+    }
+    .modal-btn-wa:hover { background: #075E54; }
+    .modal-btn-ig {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+      color: #fff; text-decoration: none; font-family: 'Rajdhani',sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; transition: opacity 0.3s; cursor: pointer;
+      border: none; width: 100%;
+    }
+    .modal-btn-ig:hover { opacity: 0.85; }
+    .modal-divider { font-size: 11px; letter-spacing: 3px; text-align: center; color: #4A4A4A; text-transform: uppercase; }
+
+    .loader-logo-img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+      opacity: 0;
+      animation: loaderLogoIn 0.9s ease forwards;
+    }
+    .page-loader .loader-logo { display: none; }
+    .footer-brand-logo {
+      width: 120px;
+      height: auto;
+      display: block;
+      margin-bottom: 20px;
+    }
+    @keyframes loaderLogoIn {
+      0% { opacity: 0; transform: scale(0.72); }
+      70% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Transition overlay */
+    #transitionOverlay {
+      position: fixed; inset: 0; background: #050505; z-index: 99998;
+      transition: opacity 0.4s;
+    }
+  </style>
+</head>
+<body>
+
+<div id="transitionOverlay"></div>
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <img class="loader-logo-img" src="Jareds.png" alt="Jared's Motorsports Logo">
+  <div class="loader-line"></div>
+  <div class="loader-text">Motorsports · Est. 2024</div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav">
+  <a href="index.html" class="nav-logo">
+    JARED'S MOTORSPORTS
+    <span>LUXURY · PERFORMANCE · PRESTIGE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="hyper.html">Hypercars</a></li>
+    <li><a href="super.html">Supercars</a></li>
+    <li><a href="suv.html">SUV Lujo</a></li>
+    <li><a href="clasico.html">Clásicos</a></li>
+    <li><a href="electrico.html">Eléctrico</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#" onclick="JM.cotizar('Vehículo de tu elección','Consultar')" class="nav-cta">Cotizar</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <!-- Video principal — stock premium de automoción -->
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=80">
+      <source src="https://cdn.coverr.co/videos/coverr-a-black-luxury-car-driving-at-night-5312/1080p.mp4" type="video/mp4">
+      <!-- Fallback de imagen si no carga el video -->
+    </video>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Jared's Motorsports · Est. 2024</p>
+    <h1 class="hero-title">DONDE LA<br><em>VELOCIDAD</em><br>ES UN ARTE</h1>
+    <p class="hero-subtitle">Vehículos de prestación suprema, seleccionados para los más exigentes.</p>
+    <div class="hero-actions">
+      <a href="hyper.html" class="btn-primary">
+        <span>Explorar Colección</span>
+        <span>→</span>
+      </a>
+      <a href="#" onclick="JM.cotizar('Vehículo de tu elección','Consultar precio')" class="btn-secondary">
+        <span>Solicitar Cotización</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Hypercars</span><span class="marquee-dot">◆</span>
+    <span>Supercars</span><span class="marquee-dot">◆</span>
+    <span>SUV Luxury</span><span class="marquee-dot">◆</span>
+    <span>Clásicos</span><span class="marquee-dot">◆</span>
+    <span>Eléctricos</span><span class="marquee-dot">◆</span>
+    <span>Financiamiento</span><span class="marquee-dot">◆</span>
+    <span>Jared's Motorsports</span><span class="marquee-dot">◆</span>
+    <!-- Duplicate for seamless loop -->
+    <span>Hypercars</span><span class="marquee-dot">◆</span>
+    <span>Supercars</span><span class="marquee-dot">◆</span>
+    <span>SUV Luxury</span><span class="marquee-dot">◆</span>
+    <span>Clásicos</span><span class="marquee-dot">◆</span>
+    <span>Eléctricos</span><span class="marquee-dot">◆</span>
+    <span>Financiamiento</span><span class="marquee-dot">◆</span>
+    <span>Jared's Motorsports</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ═══ BRAND INTRO ═══ -->
+<section class="section brand-intro">
+  <div class="brand-text reveal">
+    <p class="section-eyebrow">Nuestra Historia</p>
+    <h2 class="section-title">LA <em>EXCELENCIA</em><br>ES NUESTRO<br>ESTÁNDAR</h2>
+    <div class="section-divider"></div>
+    <p>En Jared's Motorsports no vendemos automóviles, entregamos experiencias. Cada vehículo en nuestra colección ha sido seleccionado por sus cualidades mecánicas, su historia y su poder de deslumbrar.</p>
+    <p>Desde hipercars de producción limitada hasta SUVs de ultra lujo, nuestra misión es colocarte al volante del vehículo que siempre soñaste.</p>
+    <div class="brand-stats">
+      <div class="stat-box reveal reveal-delay-1">
+        <div class="stat-number" data-target="200" data-suffix="+">0+</div>
+        <div class="stat-label">Vehículos en Stock</div>
+      </div>
+      <div class="stat-box reveal reveal-delay-2">
+        <div class="stat-number" data-target="98" data-suffix="%">0%</div>
+        <div class="stat-label">Clientes Satisfechos</div>
+      </div>
+      <div class="stat-box reveal reveal-delay-3">
+        <div class="stat-number" data-target="15" data-suffix="">0</div>
+        <div class="stat-label">Marcas Disponibles</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="stat-number" data-target="24" data-suffix="/7">0/7</div>
+        <div class="stat-label">Atención al Cliente</div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-visual reveal reveal-delay-1">
+    <img class="brand-visual-img"
+      src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=80"
+      alt="Jared's Motorsports showroom">
+    <div class="brand-visual-frame"></div>
+  </div>
+</section>
+
+<!-- ═══ COLLECTION GRID ═══ -->
+<section class="section collection">
+  <div class="collection-header reveal">
+    <div>
+      <p class="section-eyebrow">Nuestra Colección</p>
+      <h2 class="section-title">CATEGORÍAS<br><em>DESTACADAS</em></h2>
+    </div>
+    <a href="hyper.html" class="btn-secondary">Ver Todo</a>
+  </div>
+  <div class="collection-grid">
+    <a href="hyper.html" class="car-card">
+      <img class="car-card-img"
+        src="SSC%20North%20America%20Tuatara.png"
+        alt="Hypercars">
+      <div class="car-card-overlay"></div>
+      <div class="car-card-content">
+        <div class="car-card-category">Hypercars</div>
+        <div class="car-card-name">HYPERCARS</div>
+        <div class="car-card-price">Desde $2,800,000 USD</div>
+      </div>
+      <div class="car-card-arrow">↗</div>
+    </a>
+    <a href="super.html" class="car-card">
+      <img class="car-card-img"
+        src="McLaren%20750S.jpg"
+        alt="Supercars">
+      <div class="car-card-overlay"></div>
+      <div class="car-card-content">
+        <div class="car-card-category">Supercars</div>
+        <div class="car-card-name">SUPERCARS</div>
+        <div class="car-card-price">Desde $380,000 USD</div>
+      </div>
+      <div class="car-card-arrow">↗</div>
+    </a>
+    <a href="suv.html" class="car-card">
+      <img class="car-card-img"
+        src="Lamborghini%20Urus%20Performante.jpg"
+        alt="SUV Lujo">
+      <div class="car-card-overlay"></div>
+      <div class="car-card-content">
+        <div class="car-card-category">SUV de Lujo</div>
+        <div class="car-card-name">SUV LUJO</div>
+        <div class="car-card-price">Desde $180,000 USD</div>
+      </div>
+      <div class="car-card-arrow">↗</div>
+    </a>
+    <a href="clasico.html" class="car-card">
+      <img class="car-card-img"
+        src="Ferrari%20F40.jpg"
+        alt="Clásicos">
+      <div class="car-card-overlay"></div>
+      <div class="car-card-content">
+        <div class="car-card-category">Clásicos</div>
+        <div class="car-card-name">CLÁSICOS</div>
+        <div class="car-card-price">Desde $120,000 USD</div>
+      </div>
+      <div class="car-card-arrow">↗</div>
+    </a>
+    <a href="electrico.html" class="car-card">
+      <img class="car-card-img"
+        src="Tesla%20Roadster.jpg"
+        alt="Eléctricos">
+      <div class="car-card-overlay"></div>
+      <div class="car-card-content">
+        <div class="car-card-category">Eléctrico Premium</div>
+        <div class="car-card-name">ELÉCTRICO</div>
+        <div class="car-card-price">Desde $95,000 USD</div>
+      </div>
+      <div class="car-card-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ VIDEO FEATURE ═══ -->
+<section class="video-feature">
+  <video autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-a-black-luxury-car-driving-at-night-5312/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="video-feature-content">
+    <h2 class="video-feature-title reveal">MÁS QUE<br>UN AUTO</h2>
+    <p class="video-feature-sub reveal reveal-delay-1">Una declaración de quién eres</p>
+  </div>
+</section>
+
+<!-- ═══ CATEGORIES ═══ -->
+<section class="section categories">
+  <div class="reveal">
+    <p class="section-eyebrow">Explora por Tipo</p>
+    <h2 class="section-title">ENCUENTRA TU<br><em>VEHÍCULO IDEAL</em></h2>
+  </div>
+  <div class="categories-grid">
+    <a href="hyper.html" class="category-item reveal">
+      <span class="category-count">01</span>
+      <span class="category-icon">🏎️</span>
+      <div class="category-name">HYPERCARS</div>
+      <div class="category-desc">Lo más extremo de la ingeniería automotriz. 1000+ HP, producción limitada.</div>
+    </a>
+    <a href="super.html" class="category-item reveal reveal-delay-1">
+      <span class="category-count">02</span>
+      <span class="category-icon">🚗</span>
+      <div class="category-name">SUPERCARS</div>
+      <div class="category-desc">Potencia, diseño y exclusividad al alcance de los que exigen lo mejor.</div>
+    </a>
+    <a href="suv.html" class="category-item reveal reveal-delay-2">
+      <span class="category-count">03</span>
+      <span class="category-icon">🚙</span>
+      <div class="category-name">SUV LUJO</div>
+      <div class="category-desc">Confort supremo y presencia imponente en cualquier terreno.</div>
+    </a>
+    <a href="clasico.html" class="category-item reveal reveal-delay-3">
+      <span class="category-count">04</span>
+      <span class="category-icon">🏆</span>
+      <div class="category-name">CLÁSICOS</div>
+      <div class="category-desc">Inversiones sobre ruedas. Joyas que aprecian con el tiempo.</div>
+    </a>
+    <a href="electrico.html" class="category-item reveal">
+      <span class="category-count">05</span>
+      <span class="category-icon">⚡</span>
+      <div class="category-name">ELÉCTRICO</div>
+      <div class="category-desc">El futuro ya llegó. Rendimiento silencioso y tecnología de vanguardia.</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE / SERVICES ═══ -->
+<section class="experience">
+  <div class="experience-visual">
+    <img src="https://images.unsplash.com/photo-1490902931801-d6f80ca94fe4?w=900&q=80" alt="Showroom interior">
+  </div>
+  <div class="experience-content">
+    <p class="section-eyebrow reveal">Servicios Exclusivos</p>
+    <h2 class="section-title reveal">LA <em>EXPERIENCIA</em><br>JARED'S</h2>
+    <ul class="experience-list">
+      <li class="reveal">
+        <div class="exp-icon">🔑</div>
+        <div class="exp-text">
+          <h4>Test Drive Privado</h4>
+          <p>Conduce el auto de tus sueños en un circuito exclusivo antes de decidir.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-1">
+        <div class="exp-icon">💎</div>
+        <div class="exp-text">
+          <h4>Personalización Total</h4>
+          <p>Configura colores, interiores y extras a tu medida con nuestros especialistas.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-2">
+        <div class="exp-icon">🚚</div>
+        <div class="exp-text">
+          <h4>Entrega a Domicilio</h4>
+          <p>Recibe tu vehículo donde lo indiques, con total seguridad y confidencialidad.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-3">
+        <div class="exp-icon">📑</div>
+        <div class="exp-text">
+          <h4>Financiamiento Premium</h4>
+          <p>Planes a medida, arrendamiento y opciones de inversión para cada perfil.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ MISSION / VISION ═══ -->
+<div class="mission-section" id="nosotros">
+  <div class="mission-box reveal">
+    <div class="mission-label">Nuestra Misión</div>
+    <div class="mission-title">MISIÓN</div>
+    <p class="mission-text">Democratizar el acceso a la excelencia automotriz, ofreciendo una experiencia de compra personalizada, honesta y memorable. Cada cliente merece ser tratado como el propietario del vehículo más exclusivo del mundo.</p>
+  </div>
+  <div class="mission-box reveal reveal-delay-1">
+    <div class="mission-label">Nuestra Visión</div>
+    <div class="mission-title">VISIÓN</div>
+    <p class="mission-text">Ser el concesionario de vehículos de lujo más reconocido de la región, siendo sinónimo de confianza, pasión y excelencia. Queremos que cada auto que entregamos sea el inicio de una historia extraordinaria.</p>
+  </div>
+</div>
+
+<!-- ═══ SOCIAL / CONTACT ═══ -->
+<section class="social-section" id="contacto">
+  <p class="section-eyebrow reveal">Conéctate con Nosotros</p>
+  <h2 class="section-title reveal">HABLEMOS DE<br>TU <em>PRÓXIMO AUTO</em></h2>
+  <p class="reveal" style="font-family:'Cormorant Garamond',serif; font-size:18px; color:#B8AFA0; margin-top:16px; font-style:italic;">
+    Respuesta en menos de 30 minutos
+  </p>
+  <div class="social-grid reveal">
+    <button class="social-card whatsapp" onclick="JM.cotizar('Vehículo de tu elección','Consultar')">
+      <div class="social-icon-wrap">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+      </div>
+      <h3>WHATSAPP</h3>
+      <p>Envíanos un mensaje directo y cotiza tu auto favorito al instante. Respuesta inmediata.</p>
+    </button>
+    <button class="social-card instagram" onclick="JM.instagram()">
+      <div class="social-icon-wrap">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </div>
+      <h3>INSTAGRAM</h3>
+      <p>Síguenos y conoce nuestros autos, eventos y lanzamientos exclusivos.</p>
+    </button>
+  </div>
+
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="Jareds.png" alt="Jared's Motorsports Logo">
+      <h2>JARED'S</h2>
+      <p>MOTORSPORTS</p>
+      <p class="desc">Los vehículos más exclusivos del mundo, ahora en tu ciudad. Lujo, rendimiento y pasión en un solo lugar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Colección</h4>
+      <ul>
+        <li><a href="hyper.html">Hypercars</a></li>
+        <li><a href="super.html">Supercars</a></li>
+        <li><a href="suv.html">SUV de Lujo</a></li>
+        <li><a href="clasico.html">Clásicos</a></li>
+        <li><a href="electrico.html">Eléctricos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Test Drive</a></li>
+        <li><a href="#">Financiamiento</a></li>
+        <li><a href="#">Personalización</a></li>
+        <li><a href="#">Servicio VIP</a></li>
+        <li><a href="#">Tasación</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="javascript:void(0)" onclick="JM.whatsapp('Información General','Consultar')">WhatsApp</a></li>
+        <li><a href="javascript:void(0)" onclick="JM.instagram()">Instagram</a></li>
+        <li><a href="mailto:contacto@jaredsmotorsports.com">Email</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Jared's Motorsports. Todos los derechos reservados.</p>
+    <p style="color:rgba(201,168,76,0.4); font-size:11px; letter-spacing:2px;">LUXURY · PERFORMANCE · PRESTIGE</p>
+  </div>
+</footer>
+
+<!-- ═══ COTIZACIÓN MODAL ═══ -->
+<div class="cotizacion-modal" id="cotizacionModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="JM.closeModal()">✕</button>
+    <h2>COTIZAR</h2>
+    <div class="modal-car" id="modal-car-name">Vehículo</div>
+    <p style="font-size:13px; color:#B8AFA0; margin-bottom:24px; letter-spacing:1px;">Precio estimado: <span id="modal-car-price" style="color:#C9A84C;"></span></p>
+    <p style="font-size:13px; color:#B8AFA0; margin-bottom:24px;">Elige cómo deseas contactarnos:</p>
+    <div class="modal-btns">
+      <button class="modal-btn-wa" onclick="JM.whatsapp(document.getElementById('modal-car-name').textContent, document.getElementById('modal-car-price').textContent)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Cotizar por WhatsApp
+      </button>
+      <div class="modal-divider">— o —</div>
+      <button class="modal-btn-ig" onclick="JM.instagram()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Ver en Instagram
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
